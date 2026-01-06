@@ -1,9 +1,41 @@
 import { useState } from 'react';
 import { FaUser } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom'
+import { API } from '../API_LIST/Api'
+import { removeUser } from '../slice/loggedInUser'
+import toast from "react-hot-toast";
+import { useDispatch } from 'react-redux';
+
 const Navbar = () => {
   const [showProfile, setShowProfile] = useState(false);
+  const dispatch = useDispatch()
   const navigate = useNavigate()
+  const handleLogout = async () => {
+    try {
+      const response = await fetch(API.logoutURL,{
+        method:'POST',
+        headers:{
+          "Content-type":"application/json"
+        },
+        credentials: "include"
+      })
+      const result = await response.json()
+      console.log(result);
+      
+      if(result.success){
+        toast.success(result.message)
+        dispatch(removeUser())
+        navigate('/')
+      }
+      else{
+        toast.error(result.message)
+      }
+
+    } catch (error) {
+      console.log(error.message || message)
+      toast.error('Something went Wrong')
+    }
+  }
   return (
     <div className="h-16 flex items-center justify-between border-b bg-white px-6 relative">
       <h1 className="text-lg font-semibold">EduLearn.com</h1>
@@ -29,7 +61,7 @@ const Navbar = () => {
               Profile
             </button>
 
-            <button onClick={()=> navigate('/')} className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100">
+            <button onClick={handleLogout} className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100">
               Logout
             </button>
 

@@ -1,8 +1,7 @@
 import './App.css';
 import Body from './Body';
-import Footer from './component/Footer';
-import Navbar from './component/Navbar';
-import Sidebar from './component/Sidebar';
+import  { Toaster } from 'react-hot-toast';
+
 
 function App() {
   
